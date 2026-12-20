@@ -1,0 +1,58 @@
+# 横浜関内ヨーヨー練習会
+
+https://kannai-yoyo.tsuchiya.yokohama/ のソースです。GitHub Pages 標準の Jekyll で、push すると自動で公開されます（1分ほどかかります）。
+
+## お知らせを書く
+
+1. GitHub の画面で `_templates/new-post.md` を開き、中身をコピーする
+2. `_posts/` を開いて「Add file」→「Create new file」を押す
+3. ファイル名を `日付-practice-開催日.md` にする（例：`2026-01-01-practice-20260116.md`）
+4. 貼り付けて、次の3か所と本文を書き換える
+   - `title`：記事のタイトル
+   - `date`：公開する日時。未来の日時にすると、その日時を過ぎてから次に push したときまで表示されない
+   - `permalink`：`/archives/番号/`。番号は直前の記事の続き（下の一覧を参照）
+5. 「Commit changes」を押す
+
+### 使っている記事番号
+
+| 番号 | 記事 |
+|---|---|
+| 8 | はじめまして！横浜関内ヨーヨー練習会ブログへようこそ |
+| 18 | 2024年6月14日練習会開催のお知らせ |
+| 30 | 2024年7月5日練習会開催のお知らせ |
+| 33 | 2024年8月9日練習会開催のお知らせ |
+| 41 | 2025年2月21日 練習会開催のお知らせ |
+| 47 | 2025年4月18日 練習会開催のお知らせ |
+| 50 | 2025年6月20日 練習会開催のお知らせ |
+
+次の記事は **51** から。記事を足したら、この表にも1行足す。
+
+## 写真を載せる
+
+1. `assets/images/` を開き、「Add file」→「Upload files」で画像を上げる
+2. 記事の中に `![写真の説明](/assets/images/ファイル名.jpg)` と書く
+
+スマートフォンの写真は大きいので、長い辺を1600px ほどに縮めてから上げると表示が速くなる。
+
+## トップページの「次回の練習会」
+
+`_data/next.yml` を書き換える。表示するときは `show: true`、開催予定がないときは `show: false`。
+
+## 固定ページ
+
+`access.md`・`about_us.md`・`gift.md`・`help-support.md`。メニューの並び順は各ファイルの `nav_order`。
+
+## 手元で表示を確かめる（任意）
+
+```bash
+docker run --rm -it -v "$PWD":/srv/jekyll -w /srv/jekyll -p 4000:4000 ruby:3.3 \
+  sh -c 'bundle install && bundle exec jekyll serve --host 0.0.0.0'
+```
+
+http://localhost:4000/ で見られる。
+
+## そのほか
+
+- 見た目は WordPress テーマ [Write](http://themegraphy.com/ja/wordpress-themes/write/)（GPL v2 以降）の CSS と JavaScript を `assets/write/` に入れて使っている
+- 旧 URL の yoyo-kannai.tsuchiya.yokohama は、別のリポジトリ [kannai-yoyo/yoyo-kannai-redirect](https://github.com/kannai-yoyo/yoyo-kannai-redirect) から、このサイトの同じページへ転送している
+- Google Tag Manager の ID は `_config.yml` の `gtm_id`。計測をやめるときは、その行を消す

@@ -1,0 +1,38 @@
+title: 横浜関内ヨーヨー練習会
+description: 横浜武道館で平日夜に開催しているヨーヨー練習会です。初心者から上級者まで、どなたでも参加できます。
+url: https://kannai-yoyo.tsuchiya.yokohama
+lang: ja
+locale: ja_JP
+timezone: Asia/Tokyo
+
+# X（旧Twitter）のアカウント。OGP（リンクカード）と問い合わせ先に使う
+twitter:
+  username: kannai_yoyo
+  card: summary
+
+# Google Tag Manager。計測をやめるときは、この行を消す
+gtm_id: GTM-N9DF5JRX
+
+# permalink を書き忘れた記事の URL（通常は各記事に /archives/番号/ を書く）
+permalink: /archives/:year/:month/:day/:title/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

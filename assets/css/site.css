@@ -1,0 +1,34 @@
+/* テーマ Write に足した、このサイト独自の見た目 */
+
+/* 次回の練習会 */
+.next-practice {
+	border: 2px solid #333;
+	border-radius: 4px;
+	padding: 1.2em 1.5em;
+	margin: 0 0 3em;
+}
+.next-practice-title {
+	font-size: 1.2em;
+	margin: 0 0 0.6em;
+}
+.next-practice dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.3em 1em;
+	margin: 0;
+}
+.next-practice dt {
+	font-weight: bold;
+}
+.next-practice dd {
+	margin: 0;
+}
+.next-practice-more {
+	margin: 0.8em 0 0;
+}
+
+/* 記事内の画像 */
+.entry-content img {
+	max-width: 100%;
+	height: auto;
+}
