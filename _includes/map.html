@@ -1,0 +1,2 @@
+{%- comment -%}地図の埋め込み。使い方：{% include map.html q="施設名 住所" %}{%- endcomment -%}
+<div class="map"><iframe src="https://www.google.com/maps?q={{ include.q | url_encode }}&amp;output=embed" title="{{ include.q }} の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>

@@ -1,34 +1,209 @@
-/* テーマ Write に足した、このサイト独自の見た目 */
+/* 横浜関内ヨーヨー練習会：白地に明朝、朱色の細い線で引き締めるデザイン
+   色を変えるときは、:root の --ink（文字の色）と --shu（差し色）を書き換える */
+:root {
+	--ink: #1c1c1c;
+	--shu: #c8402a;
+	--paper: #fcfbf8;
+	--muted: #6b6760;
+	--line: #dedad2;
+	--serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", "BIZ UDPMincho", serif;
+}
 
-/* 次回の練習会 */
-.next-practice {
-	border: 2px solid #333;
-	border-radius: 4px;
-	padding: 1.2em 1.5em;
-	margin: 0 0 3em;
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--serif);
+	font-size: 16px;
+	line-height: 2;
+	letter-spacing: .03em;
 }
-.next-practice-title {
-	font-size: 1.2em;
-	margin: 0 0 0.6em;
+
+a { color: var(--ink); text-decoration-color: var(--shu); text-underline-offset: 4px; }
+a:hover { color: var(--shu); }
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 12px; top: 12px; background: #fff; padding: 6px 12px; z-index: 10; }
+
+/* ヘッダー：白地に朱の細線 */
+.site-header { border-top: 4px solid var(--shu); border-bottom: 1px solid var(--line); background: #fff; }
+.site-header-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 28px;
+	padding-top: 18px;
+	padding-bottom: 14px;
 }
-.next-practice dl {
+.site-title { font-size: 1.2rem; font-weight: 600; text-decoration: none; letter-spacing: .08em; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 2px 22px; font-size: .9rem; }
+.site-nav a { text-decoration: none; color: var(--muted); padding: 2px 0; border-bottom: 1px solid transparent; }
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--shu); }
+
+.main-page { padding-top: 48px; padding-bottom: 72px; }
+
+/* トップ：ヒーロー */
+.hero { border-bottom: 1px solid var(--line); padding-bottom: 48px; }
+.hero-inner {
 	display: grid;
-	grid-template-columns: auto 1fr;
-	gap: 0.3em 1em;
-	margin: 0;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 24px;
+	padding-top: 56px;
+	padding-bottom: 28px;
 }
-.next-practice dt {
-	font-weight: bold;
+.hero-kicker { margin: 0 0 6px; color: var(--shu); font-size: .9rem; letter-spacing: .2em; }
+.hero-title {
+	margin: 0 0 18px;
+	font-size: clamp(1.9rem, 5.4vw, 3rem);
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: .1em;
 }
-.next-practice dd {
-	margin: 0;
-}
-.next-practice-more {
-	margin: 0.8em 0 0;
+.hero-lead { margin: 0; color: var(--muted); }
+
+/* 線画のヨーヨー：糸の先でゆっくり上下する */
+.yoyo { width: 130px; height: auto; display: block; overflow: visible; }
+.yoyo-string { stroke: var(--ink); stroke-width: 1.5; }
+.yoyo-rim { fill: none; stroke: var(--ink); stroke-width: 2; }
+.yoyo-line { fill: none; stroke: var(--shu); stroke-width: 1.5; }
+.yoyo-dot { fill: var(--shu); }
+.yoyo-rim, .yoyo-line, .yoyo-dot { animation: yoyo-bob 3.2s ease-in-out infinite; }
+.yoyo-string { transform-origin: 70px 0; animation: yoyo-stretch 3.2s ease-in-out infinite; }
+@keyframes yoyo-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+@keyframes yoyo-stretch { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+	.yoyo * { animation: none !important; }
 }
 
-/* 記事内の画像 */
-.entry-content img {
-	max-width: 100%;
-	height: auto;
+/* 次回の練習会：朱の縦線で区切った案内札 */
+.next {
+	position: relative;
+	background: #fff;
+	border: 1px solid var(--line);
+	border-left: 4px solid var(--shu);
+	padding: 18px 26px 20px;
+	max-width: 560px;
+}
+.next p { margin: 0; }
+.next-label { font-size: .85rem; color: var(--shu); letter-spacing: .2em; }
+.next-date { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 600; line-height: 1.5; letter-spacing: .06em; }
+.next-meta { display: flex; flex-wrap: wrap; gap: 0 20px; color: var(--muted); }
+.next-more { display: inline-block; margin-top: 8px; font-size: .92rem; }
+.next-more::after { content: " →"; color: var(--shu); }
+
+/* 記事の「開催の概要」：次回の練習会と同じ案内札 */
+.event { max-width: none; margin: 0 0 32px; }
+.event-list { display: grid; grid-template-columns: 4.5em 1fr; gap: 2px 12px; margin: 8px 0 0; }
+.event-list dt { color: var(--muted); font-size: .9rem; padding-top: 2px; }
+.event-list dd { margin: 0; }
+.event-access { list-style: none; margin: 0; padding: 0; font-size: .88rem; color: var(--muted); line-height: 1.8; }
+
+/* トップ：本体 */
+.home-body { padding-top: 44px; padding-bottom: 72px; }
+
+/* 固定ページへの入口：角ばった細枠 */
+.page-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 0;
+	border-top: 1px solid var(--line);
+	border-left: 1px solid var(--line);
+	margin-bottom: 56px;
+}
+.page-card {
+	display: block;
+	padding: 18px 20px;
+	border-right: 1px solid var(--line);
+	border-bottom: 1px solid var(--line);
+	background: #fff;
+	text-decoration: none;
+	transition: background .15s;
+}
+.page-card:hover { background: #fbf3f1; color: var(--ink); }
+.page-card-title { display: block; font-weight: 600; letter-spacing: .06em; }
+.page-card-title::before { content: ""; display: inline-block; width: 14px; height: 1px; background: var(--shu); vertical-align: middle; margin-right: 8px; }
+.page-card-text { display: block; color: var(--muted); font-size: .85rem; line-height: 1.7; margin-top: 4px; }
+
+/* 見出し：左右に細線 */
+.section-title {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	font-size: 1.15rem;
+	font-weight: 600;
+	letter-spacing: .2em;
+	margin: 0 0 12px;
+}
+.section-title::before,
+.section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.section-title span::before { content: "◯ "; color: var(--shu); font-size: .8em; }
+
+/* お知らせ一覧：帳面のような罫線 */
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { border-bottom: 1px solid var(--line); }
+.news-list a {
+	display: grid;
+	grid-template-columns: 7.5em 1fr;
+	gap: 4px 20px;
+	padding: 16px 4px;
+	text-decoration: none;
+}
+.news-list a:hover .news-title { color: var(--shu); }
+.news-list time { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; letter-spacing: .05em; padding-top: 1px; }
+.news-title { line-height: 1.7; }
+
+/* 記事・固定ページ */
+.article-header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 28px; }
+.article-header time { color: var(--muted); font-size: .9rem; letter-spacing: .05em; }
+.article-header h1 { margin: 4px 0 0; font-size: clamp(1.4rem, 3.6vw, 1.9rem); font-weight: 600; line-height: 1.55; letter-spacing: .06em; }
+.article-body h2,
+.article-body h3,
+.article-body h4 { margin: 2.2em 0 .6em; line-height: 1.6; font-weight: 600; letter-spacing: .06em; }
+.article-body h3,
+.article-body h4 { padding-left: 14px; border-left: 3px solid var(--shu); }
+.article-body strong { font-weight: 600; background: linear-gradient(transparent 70%, #f6dcd6 70%); }
+.article-body img { max-width: 100%; height: auto; }
+.article-body ul, .article-body ol { padding-left: 1.4em; }
+.article-body li::marker { color: var(--shu); }
+.article-body hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+
+.post-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; border-top: 1px solid var(--line); padding-top: 20px; font-size: .92rem; }
+.post-nav a { text-decoration: none; max-width: 48%; line-height: 1.7; }
+.post-nav span { display: block; color: var(--shu); font-size: .8rem; letter-spacing: .15em; }
+.post-nav-next { margin-left: auto; text-align: right; }
+
+/* 地図 */
+.map { margin: 1.2em 0 1.6em; border: 1px solid var(--line); background: #fff; }
+.map iframe { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 360px; border: 0; }
+
+/* フッター */
+.site-footer { border-top: 1px solid var(--line); background: #fff; padding: 40px 0 24px; font-size: .9rem; }
+.site-footer-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 48px; }
+.footer-title { font-size: .95rem; font-weight: 600; letter-spacing: .15em; margin: 0 0 8px; }
+.footer-title::before { content: ""; display: inline-block; width: 14px; height: 1px; background: var(--shu); vertical-align: middle; margin-right: 8px; }
+.footer-list { margin: 0; padding: 0; list-style: none; line-height: 1.9; }
+.site-footer p { margin: 0 0 4px; }
+.footer-small { font-size: .82rem; }
+.footer-copy { color: var(--muted); font-size: .78rem; margin-top: 28px !important; }
+
+@media (max-width: 640px) {
+	.site-header-inner { padding-top: 14px; padding-bottom: 10px; }
+	.site-nav { gap: 0 16px; font-size: .85rem; }
+	.hero-inner { position: relative; display: block; padding-top: 32px; }
+	.hero-art { position: absolute; right: 18px; top: 0; }
+	.hero-kicker { padding-right: 64px; }
+	.hero-title { font-size: 1.6rem; letter-spacing: .04em; }
+	.yoyo { width: 54px; }
+	.next { padding: 16px 20px 18px; }
+	.news-list a { grid-template-columns: 1fr; gap: 0; padding: 14px 2px; }
+	.site-footer-inner { grid-template-columns: 1fr; }
 }

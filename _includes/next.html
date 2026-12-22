@@ -1,14 +1,11 @@
 {%- assign n = site.data.next -%}
 {%- if n.show -%}
-<section class="next-practice" aria-label="次回の練習会">
-	<h2 class="next-practice-title">次回の練習会</h2>
-	<dl>
-		<dt>日付</dt><dd>{{ n.date }}</dd>
-		<dt>時間</dt><dd>{{ n.time }}</dd>
-		<dt>場所</dt><dd>{{ n.place }}</dd>
-	</dl>
+<section class="next" aria-label="次回の練習会">
+	<p class="next-label">次回の練習会</p>
+	<p class="next-date">{{ n.date }}</p>
+	<p class="next-meta"><span>{{ n.time }}</span><span>{{ n.place }}</span></p>
 	{%- if n.post and n.post != "" %}
-	<p class="next-practice-more"><a href="{{ n.post }}">詳しいお知らせを見る</a></p>
+	<a class="next-more" href="{{ n.post }}">詳しいお知らせ</a>
 	{%- endif %}
 </section>
 {%- endif -%}

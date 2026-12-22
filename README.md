@@ -7,10 +7,11 @@ https://kannai-yoyo.tsuchiya.yokohama/ のソースです。GitHub Pages 標準�
 1. GitHub の画面で `_templates/new-post.md` を開き、中身をコピーする
 2. `_posts/` を開いて「Add file」→「Create new file」を押す
 3. ファイル名を `日付-practice-開催日.md` にする（例：`2027-01-08-practice-20270115.md`）
-4. 貼り付けて、次の3か所と本文を書き換える
+4. 貼り付けて、次の項目と本文を書き換える
    - `title`：記事のタイトル
    - `date`：公開する日時。未来の日時にすると、その日時を過ぎてから次に push したときまで表示されない
    - `permalink`：`/archives/番号/`。番号は直前の記事の続き（下の一覧を参照）
+   - `event`：記事の上に出る「開催の概要」の案内札。`date`（開催日）・`time`・`place`・`place_url`（会場のサイト、なければ行ごと消す）・`fee`。いつもと違う会場なら `access` に行き方を箇条書きで足せる（例は記事 69）
 5. 「Commit changes」を押す
 
 ### 使っている記事番号
@@ -44,7 +45,7 @@ https://kannai-yoyo.tsuchiya.yokohama/ のソースです。GitHub Pages 標準�
 
 ## 固定ページ
 
-`access.md`・`about_us.md`・`gift.md`・`help-support.md`。メニューの並び順は各ファイルの `nav_order`。
+`access.md`・`about_us.md`。（「来場者プレゼント」`/gift/` と「ご支援のお願い」`/help-support/` は 2026年12月に廃止し、トップへ転送している）メニューの並び順は各ファイルの `nav_order`。
 
 ## 手元で表示を確かめる（任意）
 
@@ -57,6 +58,7 @@ http://localhost:4000/ で見られる。
 
 ## そのほか
 
-- 見た目は WordPress テーマ [Write](http://themegraphy.com/ja/wordpress-themes/write/)（GPL v2 以降）の CSS と JavaScript を `assets/write/` に入れて使っている
+- 見た目は `assets/css/site.css` だけで作っている（白地に明朝、朱色の差し色）。色は先頭の `--ink`（文字）と `--shu`（差し色）を変えると全体が変わる。トップの大見出しの下のひとことは `index.html` の `hero-lead`
+- メニューの表示名は各ページの `nav_title`、トップの入口カードの説明文は `summary`
 - 旧 URL の yoyo-kannai.tsuchiya.yokohama は、別のリポジトリ [kannai-yoyo/yoyo-kannai-redirect](https://github.com/kannai-yoyo/yoyo-kannai-redirect) から、このサイトの同じページへ転送している
 - Google Tag Manager の ID は `_config.yml` の `gtm_id`。計測をやめるときは、その行を消す

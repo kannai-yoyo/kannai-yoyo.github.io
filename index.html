@@ -1,27 +1,46 @@
 ---
 layout: default
-body_class: home blog
 redirect_from:
   - /archives/category/announce/
   - /archives/category/uncategorized/
   - /archives/author/tsuchiya/
+  - /gift/
+  - /help-support/
 ---
-{% include next.html %}
-
-{% for post in site.posts %}
-<div class="post-summary post-full-summary">
-	<article class="post type-post hentry">
-		<header class="entry-header">
-			<div class="entry-float">
-				<div class="entry-meta">
-					<span class="posted-on"><a href="{{ post.url }}" rel="bookmark"><time class="entry-date published" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y年%-m月%-d日" }}</time></a></span>
-				</div>
-			</div>
-			<h2 class="entry-title"><a href="{{ post.url }}" rel="bookmark">{{ post.title }}</a></h2>
-		</header>
-		<div class="entry-summary">
-			<p>{{ post.content | strip_html | strip_newlines | truncate: 110, "…" }}</p>
+<section class="hero">
+	<div class="container hero-inner">
+		<div class="hero-text">
+			<p class="hero-kicker">横浜・関内のヨーヨー練習会</p>
+			<h1 class="hero-title">{{ site.title }}</h1>
+			<p class="hero-lead">平日の夜、横浜武道館で。<br>初心者から上級者まで、どなたでも。</p>
 		</div>
-	</article>
+		<div class="hero-art">{% include yoyo.svg %}</div>
+	</div>
+	<div class="container">{% include next.html %}</div>
+</section>
+
+<div class="container home-body">
+	<div class="page-grid">
+		{%- assign nav = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" %}
+		{%- for p in nav %}
+		<a class="page-card" href="{{ p.url }}">
+			<span class="page-card-title">{{ p.nav_title | default: p.title }}</span>
+			<span class="page-card-text">{{ p.summary }}</span>
+		</a>
+		{%- endfor %}
+	</div>
+
+	<section class="news">
+		<h2 class="section-title"><span>お知らせ</span></h2>
+		<ul class="news-list">
+			{%- for post in site.posts %}
+			<li>
+				<a href="{{ post.url }}">
+					<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+					<span class="news-title">{{ post.title }}</span>
+				</a>
+			</li>
+			{%- endfor %}
+		</ul>
+	</section>
 </div>
-{% endfor %}

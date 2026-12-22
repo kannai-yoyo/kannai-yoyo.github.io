@@ -5,16 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
 {% feed_meta %}
-<link rel="stylesheet" href="/assets/write/genericons/genericons.css">
-<link rel="stylesheet" href="/assets/write/css/normalize.css">
-<link rel="stylesheet" href="/assets/write/style.css">
-<link rel="stylesheet" href="/assets/write/css/ja.css">
-<link rel="stylesheet" href="/assets/write/css/drawer.css" media="screen and (max-width: 782px)">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/jquery.min.js"></script>
-<script src="/assets/js/jquery-migrate.min.js"></script>
-<script src="/assets/write/js/iscroll.js"></script>
-<script src="/assets/write/js/drawer.js"></script>
 {% if site.gtm_id %}
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -23,85 +14,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','{{ site.gtm_id }}');</script>
 {% endif %}
 </head>
-<body class="{{ layout.body_class | default: page.body_class }} drawer header-side footer-side no-sidebar footer-0">
+<body>
 {% if site.gtm_id %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
-<div id="page" class="hfeed site">
-	<a class="skip-link screen-reader-text" href="#content">コンテンツへスキップ</a>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
-	<header id="masthead" class="site-header">
-		<div class="site-top">
-			<div class="site-top-table">
-				<div class="site-branding">
-					<h1 class="site-title"><a href="/" rel="home">{{ site.title }}</a></h1>
-				</div>
-				<nav id="site-navigation" class="main-navigation">
-					<button class="drawer-toggle drawer-hamburger">
-						<span class="screen-reader-text">メニュー</span>
-						<span class="drawer-hamburger-icon"></span>
-					</button>
-					<div class="drawer-nav">
-						<div class="drawer-content">
-							<div class="drawer-content-inner">
-							<div class="menu"><ul>
-								<li{% if page.url == "/" %} class="current_page_item"{% endif %}><a href="/">ホーム</a></li>
-								{%- assign nav = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" %}
-								{%- for p in nav %}
-								<li{% if page.url == p.url %} class="current_page_item"{% endif %}><a href="{{ p.url }}">{{ p.title }}</a></li>
-								{%- endfor %}
-							</ul></div>
-							</div>
-						</div>
-					</div>
-				</nav>
-			</div>
-		</div>
-	</header>
-
-	<div id="content" class="site-content">
-		<div id="primary" class="content-area">
-			<main id="main" class="site-main">
-{{ content }}
-			</main>
-		</div>
+<header class="site-header">
+	<div class="container site-header-inner">
+		<a class="site-title" href="/">{{ site.title }}</a>
+		<nav class="site-nav" aria-label="メニュー">
+			{%- assign nav = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" %}
+			{%- for p in nav %}
+			<a href="{{ p.url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.nav_title | default: p.title }}</a>
+			{%- endfor %}
+		</nav>
 	</div>
+</header>
 
-	<footer id="colophon" class="site-footer">
-		<div id="supplementary" class="footer-widget-area" role="complementary">
-			<div class="footer-widget-table">
-				<div class="footer-widget-side">
-					<div class="footer-widget-1 widget-area">
-						<aside class="widget">
-							<h2 class="widget-title">最近の投稿</h2>
-							<ul>
-							{%- for post in site.posts limit: 5 %}
-								<li><a href="{{ post.url }}">{{ post.title }}</a></li>
-							{%- endfor %}
-							</ul>
-						</aside>
-						<aside class="widget">
-							<h2 class="widget-title">お問い合わせ</h2>
-							<p><a href="https://x.com/{{ site.twitter.username }}">X（@{{ site.twitter.username }}）</a>までお気軽にどうぞ。</p>
-						</aside>
-					</div>
-				</div>
-				<div class="footer-widget-main"><div class="footer-widget"></div></div>
-			</div>
-		</div>
-		<div class="site-bottom">
-			<div class="site-bottom-table">
-				<div class="site-info">
-					<div class="site-credit">
-						&copy; {{ site.time | date: "%Y" }} {{ site.title }}
-						<span class="site-credit-sep"> | </span>
-						Theme: <a href="http://themegraphy.com/ja/wordpress-themes/write/">Write</a> by Themegraphy
-					</div>
-				</div>
-			</div>
-		</div>
-	</footer>
-</div>
-<script src="/assets/write/js/skip-link-focus-fix.js"></script>
-<script src="/assets/write/js/doubletaptogo.js"></script>
-<script src="/assets/write/js/functions.js"></script>
+<main id="main" class="{% if page.url == '/' %}main-home{% else %}container main-page{% endif %}">
+{{ content }}
+</main>
+
+<footer class="site-footer">
+	<div class="container site-footer-inner">
+		<section>
+			<h2 class="footer-title">最近のお知らせ</h2>
+			<ul class="footer-list">
+			{%- for post in site.posts limit: 5 %}
+				<li><a href="{{ post.url }}">{{ post.title }}</a></li>
+			{%- endfor %}
+			</ul>
+		</section>
+		<section>
+			<h2 class="footer-title">お問い合わせ</h2>
+			<p><a href="https://x.com/{{ site.twitter.username }}">X（@{{ site.twitter.username }}）</a>までお気軽にどうぞ。</p>
+			<p class="footer-small"><a href="/feed.xml">RSS</a></p>
+		</section>
+	</div>
+	<p class="container footer-copy">&copy; {{ site.time | date: "%Y" }} {{ site.title }}</p>
+</footer>
 </body>
 </html>

@@ -1,0 +1,7 @@
+<svg class="yoyo" viewBox="0 0 140 200" aria-hidden="true" focusable="false">
+	<line class="yoyo-string" x1="70" y1="0" x2="70" y2="82"/>
+	<circle class="yoyo-rim" cx="70" cy="134" r="52"/>
+	<circle class="yoyo-line" cx="70" cy="134" r="40"/>
+	<circle class="yoyo-line" cx="70" cy="134" r="22"/>
+	<circle class="yoyo-dot" cx="70" cy="134" r="6"/>
+</svg>
