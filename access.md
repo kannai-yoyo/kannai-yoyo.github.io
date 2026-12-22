@@ -2,7 +2,7 @@
 layout: page
 title: "会場とアクセス"
 permalink: /access/
-nav_order: 1
+nav_order: 2
 nav_title: "会場とアクセス"
 summary: "横浜武道館・戸部コミュニティハウスで開催しています"
 ---

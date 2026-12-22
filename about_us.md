@@ -2,7 +2,7 @@
 layout: page
 title: "この練習会について"
 permalink: /about_us/
-nav_order: 2
+nav_order: 1
 nav_title: "この練習会について"
 summary: "練習会の目的と参加のしかた"
 ---

@@ -59,6 +59,6 @@ http://localhost:4000/ で見られる。
 ## そのほか
 
 - 見た目は `assets/css/site.css` だけで作っている（白地に明朝、朱色の差し色）。色は先頭の `--ink`（文字）と `--shu`（差し色）を変えると全体が変わる。トップの大見出しの下のひとことは `index.html` の `hero-lead`
-- メニューの表示名は各ページの `nav_title`、トップの入口カードの説明文は `summary`
+- メニューの表示名は各ページの `nav_title`
 - 旧 URL の yoyo-kannai.tsuchiya.yokohama は、別のリポジトリ [kannai-yoyo/yoyo-kannai-redirect](https://github.com/kannai-yoyo/yoyo-kannai-redirect) から、このサイトの同じページへ転送している
 - Google Tag Manager の ID は `_config.yml` の `gtm_id`。計測をやめるときは、その行を消す
