@@ -9,7 +9,7 @@ permalink: /archives/70/
 
 **時間**: 19時〜22時
 
-**場所**: [横浜武道館](https://budokan.buntai.jp/)　武道場No.4
+**場所**: [横浜武道館](https://www.yokohama-budokan.com/)　武道場No.4
 
 **参加費**: 無料
 
