@@ -11,6 +11,7 @@ https://kannai-yoyo.tsuchiya.yokohama/ のソースです。GitHub Pages 標準�
    - `title`：記事のタイトル
    - `date`：公開する日時。未来の日時にすると、その日時を過ぎてから次に push したときまで表示されない
    - `permalink`：`/archives/番号/`。番号は直前の記事の続き（下の一覧を参照）
+   - `description`：検索結果と共有カードに出る説明文。開催日・時間・会場を `event` と同じ内容で書く
    - `event`：記事の上に出る「開催の概要」の案内札。`date`（開催日）・`time`・`place`・`place_url`（会場のサイト、なければ行ごと消す）・`fee`。いつもと違う会場なら `access` に行き方を箇条書きで足せる（例は記事 69）
 5. 「Commit changes」を押す
 
