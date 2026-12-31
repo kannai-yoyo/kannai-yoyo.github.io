@@ -45,7 +45,7 @@ https://kannai-yoyo.tsuchiya.yokohama/ のソースです。GitHub Pages 標準�
 
 ## 固定ページ
 
-`access.md`・`about_us.md`。（「来場者プレゼント」`/gift/` と「ご支援のお願い」`/help-support/` は 2026年12月に廃止し、トップへ転送している）メニューの並び順は各ファイルの `nav_order`。
+`access.md`・`about_us.md`。（「来場者プレゼント」`/gift/` と「ご支援のお願い」`/help-support/` は 2026年12月に廃止し、トップへ転送している）メニューの並び順は各ファイルの `nav_order`。検索結果と共有カードに出る説明文は `description`。
 
 ## 手元で表示を確かめる（任意）
 

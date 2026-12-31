@@ -1,4 +1,7 @@
 title: 横浜関内ヨーヨー練習会
+# トップの <title> で、サイト名の後ろに付く言葉
+tagline: 横浜・関内のヨーヨー練習会
+# 説明文の既定。各ページ・記事に description があれば、そちらが使われる
 description: 横浜武道館で平日夜に開催しているヨーヨー練習会です。初心者から上級者まで、どなたでも参加できます。
 url: https://kannai-yoyo.tsuchiya.yokohama
 lang: ja
