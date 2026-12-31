@@ -1,6 +1,7 @@
 ---
 layout: page
-title: "会場とアクセス"
+title: "横浜武道館（関内駅）・戸部コミュニティハウスの会場とアクセス"
+heading: "会場とアクセス"
 permalink: /access/
 nav_order: 2
 nav_title: "会場とアクセス"
