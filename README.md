@@ -60,6 +60,8 @@ http://localhost:4000/ で見られる。
 ## そのほか
 
 - 見た目は `assets/css/site.css` だけで作っている（白地に明朝、朱色の差し色）。色は先頭の `--ink`（文字）と `--shu`（差し色）を変えると全体が変わる。トップの大見出しの下のひとことは `index.html` の `hero-lead`
+- 共有画像（X などのリンクカード）は `assets/images/og-image.png`（1200×630）で、全ページ共通。記事ごとに変えるときは、その記事に `image: /assets/images/ファイル名.png` を書く
+- アイコンは `favicon.ico`・`assets/images/favicon.svg`・`assets/images/apple-touch-icon.png`
 - メニューの表示名は各ページの `nav_title`。検索結果とタブの名前は `title`。ページ内の大見出しを `title` と変えたいときは `heading` を書く
 - 旧 URL の yoyo-kannai.tsuchiya.yokohama は、別のリポジトリ [kannai-yoyo/yoyo-kannai-redirect](https://github.com/kannai-yoyo/yoyo-kannai-redirect) から、このサイトの同じページへ転送している
 - Google Tag Manager の ID は `_config.yml` の `gtm_id`。計測をやめるときは、その行を消す

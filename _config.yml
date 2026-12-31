@@ -11,7 +11,7 @@ timezone: Asia/Tokyo
 # X（旧Twitter）のアカウント。OGP（リンクカード）と問い合わせ先に使う
 twitter:
   username: kannai_yoyo
-  card: summary
+  card: summary_large_image
 
 # Google Tag Manager。計測をやめるときは、この行を消す
 gtm_id: GTM-N9DF5JRX
@@ -23,7 +23,14 @@ defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
   - scope: { path: "" }
-    values: { layout: page }
+    values:
+      layout: page
+      # 共有画像（X などのリンクカード）の既定。記事ごとに変えるときは、記事に image を書く
+      image:
+        path: /assets/images/og-image.png
+        width: 1200
+        height: 630
+        alt: 横浜関内ヨーヨー練習会
 
 plugins:
   - jekyll-seo-tag
