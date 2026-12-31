@@ -6,7 +6,10 @@ description: "2026年1月16日（金）19時〜22時、横浜武道館 多目的
 event:
   date: "2026年1月16日（金）"
   time: "19時〜22時"
+  start: "2026-01-16T19:00:00+09:00"
+  end: "2026-01-16T22:00:00+09:00"
   place: "横浜武道館　多目的室No.1"
+  address: "神奈川県横浜市中区翁町2-9-10"
   place_url: "https://www.yokohama-budokan.com/"
   fee: "無料"
 ---

@@ -1,0 +1,44 @@
+{%- comment -%}
+検索エンジン向けの開催情報（schema.org の Event）。event に start がある記事だけに出す
+{%- endcomment -%}
+{%- assign e = page.event -%}
+{%- if e.start -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "image": {{ page.image.path | default: page.image | absolute_url | jsonify }},
+  "startDate": {{ e.start | date_to_xmlschema | jsonify }},
+  {%- if e.end %}
+  "endDate": {{ e.end | date_to_xmlschema | jsonify }},
+  {%- endif %}
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  {%- if e.fee == "無料" %}
+  "isAccessibleForFree": true,
+  {%- endif %}
+  "location": {
+    "@type": "Place",
+    "name": {{ e.place | jsonify }}
+    {%- if e.place_url %},
+    "url": {{ e.place_url | jsonify }}
+    {%- endif %}
+    {%- if e.address %},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ e.address | jsonify }},
+      "addressCountry": "JP"
+    }
+    {%- endif %}
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }}
+  }
+}
+</script>
+{%- endif -%}
