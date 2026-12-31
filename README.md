@@ -11,7 +11,9 @@ https://kannai-yoyo.tsuchiya.yokohama/ のソースです。GitHub Pages 標準�
    - `title`：記事のタイトル
    - `date`：公開する日時。未来の日時にすると、その日時を過ぎてから次に push したときまで表示されない
    - `permalink`：`/archives/番号/`。番号は直前の記事の続き（下の一覧を参照）
+   - `description`：検索結果と共有カードに出る説明文。開催日・時間・会場を `event` と同じ内容で書く
    - `event`：記事の上に出る「開催の概要」の案内札。`date`（開催日）・`time`・`place`・`place_url`（会場のサイト、なければ行ごと消す）・`fee`。いつもと違う会場なら `access` に行き方を箇条書きで足せる（例は記事 69）
+   - `event` の `start`・`end`・`address`：検索エンジンに開催情報を伝えるための値で、画面には出ない。`start`（開始）と `end`（終了）は `"2027-01-15T19:00:00+09:00"` の形で、`date`・`time` と同じ日時を書く。`address` は会場の住所（横浜武道館は `神奈川県横浜市中区翁町2-9-10`、戸部コミュニティハウスは `神奈川県横浜市西区御所山町1-8`）。`start` がない記事には開催情報を出さない
 5. 「Commit changes」を押す
 
 ### 使っている記事番号
@@ -45,7 +47,7 @@ https://kannai-yoyo.tsuchiya.yokohama/ のソースです。GitHub Pages 標準�
 
 ## 固定ページ
 
-`access.md`・`about_us.md`。（「来場者プレゼント」`/gift/` と「ご支援のお願い」`/help-support/` は 2026年12月に廃止し、トップへ転送している）メニューの並び順は各ファイルの `nav_order`。
+`access.md`・`about_us.md`。（「来場者プレゼント」`/gift/` と「ご支援のお願い」`/help-support/` は 2026年12月に廃止し、トップへ転送している）メニューの並び順は各ファイルの `nav_order`。検索結果と共有カードに出る説明文は `description`。
 
 ## 手元で表示を確かめる（任意）
 
@@ -59,6 +61,8 @@ http://localhost:4000/ で見られる。
 ## そのほか
 
 - 見た目は `assets/css/site.css` だけで作っている（白地に明朝、朱色の差し色）。色は先頭の `--ink`（文字）と `--shu`（差し色）を変えると全体が変わる。トップの大見出しの下のひとことは `index.html` の `hero-lead`
-- メニューの表示名は各ページの `nav_title`
+- 共有画像（X などのリンクカード）は `assets/images/og-image.png`（1200×630）で、全ページ共通。記事ごとに変えるときは、その記事に `image: /assets/images/ファイル名.png` を書く
+- アイコンは `favicon.ico`・`assets/images/favicon.svg`・`assets/images/apple-touch-icon.png`
+- メニューの表示名は各ページの `nav_title`。検索結果とタブの名前は `title`。ページ内の大見出しを `title` と変えたいときは `heading` を書く
 - 旧 URL の yoyo-kannai.tsuchiya.yokohama は、別のリポジトリ [kannai-yoyo/yoyo-kannai-redirect](https://github.com/kannai-yoyo/yoyo-kannai-redirect) から、このサイトの同じページへ転送している
 - Google Tag Manager の ID は `_config.yml` の `gtm_id`。計測をやめるときは、その行を消す
